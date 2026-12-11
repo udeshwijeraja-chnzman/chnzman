@@ -214,3 +214,25 @@ nav .brand img{display:block;width:118px;height:58px;object-fit:contain;object-p
   nav .brand{padding:3px 8px}
   nav .brand img{width:88px;height:46px}
 }
+
+
+/* Contact details and social links */
+.contact-details{display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;position:relative;z-index:1;margin:0 auto}
+.contact-line{color:rgba(255,255,255,.82);font-size:.92rem}
+.contact-line:hover,.social-links a:hover,footer a:hover{color:var(--cyan)}
+.whatsapp-link{display:inline-flex;align-items:center;gap:6px}
+.whatsapp-icon{width:17px;height:17px;display:inline-block;flex:0 0 auto}
+.contact-location{margin:22px 0 10px;color:var(--muted);font-size:.86rem;position:relative;z-index:1}
+.social-links,.footer-socials{display:flex;justify-content:center;align-items:center;gap:10px 22px;flex-wrap:wrap;position:relative;z-index:1}
+.social-links a,.footer-socials a{font-size:.84rem;color:rgba(255,255,255,.7);transition:color .25s}
+footer{padding:34px 20px 45px}
+.footer-contact,.footer-socials{display:flex;justify-content:center;align-items:center;gap:9px 22px;flex-wrap:wrap}
+.footer-contact{margin-bottom:12px;color:rgba(255,255,255,.65);font-size:.82rem}
+.footer-socials{margin-bottom:16px}
+.footer-whatsapp{display:inline-flex;align-items:center;justify-content:center}
+.footer-whatsapp .whatsapp-icon{width:16px;height:16px}
+.footer-copyright{color:rgba(255,255,255,.38);font-size:.72rem}
+@media(max-width:560px){
+  .contact-details{flex-direction:column;gap:8px}
+  .footer-contact,.footer-socials{gap:8px 15px}
+}
