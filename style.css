@@ -240,10 +240,10 @@ footer{padding:34px 20px 45px}
 
 /* Refined contact action buttons */
 .contact-actions{
-  width:min(100%,760px);
+  width:min(100%,560px);
   margin:34px auto 0;
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:minmax(0,1fr);
   gap:12px;
   position:relative;
   z-index:2;
