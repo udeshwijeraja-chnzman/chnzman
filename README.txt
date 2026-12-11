@@ -39,3 +39,10 @@ IMPORTANT VIDEO NOTES
 
 FONT LICENCE
 Confirm your font licence permits web embedding.
+
+
+LOGO AND FAVICON
+- The supplied Chnzman logo is stored at assets/chnzman-logo.webp.
+- The same artwork is used in the navigation on the homepage, portfolio, and admin page.
+- favicon.ico and favicon.png are linked on all pages.
+- Keep the assets folder and favicon files when uploading to GitHub Pages.

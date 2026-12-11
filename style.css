@@ -136,8 +136,8 @@ section{padding:105px 0}
 .svc:hover{transform:translateY(-6px);background:rgba(255,255,255,.12);border-color:rgba(185,239,242,.34)}
 .svc:hover:before{transform:scale(1.5)}
 .svc .num{font: .72rem Arial,sans-serif;letter-spacing:.14em;color:var(--cyan)}
-.svc strong{font-size:1.55rem;line-height:1.08;font-weight:400;max-width:240px;position:relative;z-index:1}
-.svc small{color:var(--muted);font: .82rem/1.5 Arial,sans-serif;margin-top:10px;max-width:260px;position:relative;z-index:1}
+.svc strong{display:block;font-size:1.55rem;line-height:1.08;font-weight:400;max-width:240px;position:relative;z-index:1}
+.svc small{display:block;color:var(--muted);font: .82rem/1.5 Arial,sans-serif;margin-top:10px;max-width:260px;position:relative;z-index:1}
 /* Process */
 .process{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--line);border-radius:25px;overflow:hidden;background:var(--line)}
 .step{padding:27px;background:rgba(9,14,18,.78);min-height:180px}
@@ -205,4 +205,12 @@ footer a{color:rgba(255,255,255,.8)}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .hero h1 span i{transform:none}
+}
+
+/* Chnzman Productions supplied logo */
+nav .brand{display:flex;align-items:center;justify-content:flex-start;padding:4px 14px;min-width:0}
+nav .brand img{display:block;width:118px;height:58px;object-fit:contain;object-position:center}
+@media(max-width:640px){
+  nav .brand{padding:3px 8px}
+  nav .brand img{width:88px;height:46px}
 }
