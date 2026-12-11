@@ -1,4 +1,4 @@
-@font-face{font-family:"Architype Bill";src:url(fonts/ArchitypeBill.woff2) format("woff2"),url(fonts/ArchitypeBill.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Architype Bill";src:url(fonts/ArchitypeBill.woff2) format("woff2"),url(fonts/ArchitypeBill.woff) format("woff"),url(fonts/ArchitypeBill.otf) format("opentype");font-weight:400;font-style:normal;font-display:swap}
 :root{--font:"Architype Bill","Jost",system-ui,sans-serif}
 :root{--bg:#000;--fg:#fff;--mute:rgba(255,255,255,.55);--line:rgba(255,255,255,.16);--glass:rgba(255,255,255,.07);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0}
