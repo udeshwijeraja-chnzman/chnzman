@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07090c">
+  <meta name="description" content="Chnzman Productions — cinematic video production, commercials, music videos, events and visual stories.">
+  <title>Chnzman Productions | Visual stories, crafted with intent</title>
+  <link rel="preload" href="fonts/ArchitypeBill.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="liquid" aria-hidden="true"><i class="blob"></i><i class="blob"></i><i class="blob"></i></div>
+  <div class="lens" aria-hidden="true"></div>
+  <nav class="glass" aria-label="Main navigation">
+    <a class="brand" href="index.html">chnzman</a>
+    <a href="videos.html">Work</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#contact" class="call">Let's talk ↗</a>
+  </nav>
+
+  <header class="hero wrap">
+    <span class="eyebrow">Independent creative production · Sri Lanka</span>
+    <h1><span><i>chnzman</i></span><span><i>productions</i></span></h1>
+    <div class="hero-copy">
+      <p>We turn ideas into moving images. Thoughtful visuals, considered detail and stories made to stay with you.</p>
+      <div class="hero-actions">
+        <a class="btn" href="videos.html">Explore our work</a>
+        <a class="btn ghost" href="#contact">Start a project</a>
+      </div>
+    </div>
+    <div class="hero-note">Scroll to explore&nbsp; · &nbsp;Made to move you</div>
+  </header>
+
+  <main>
+    <section class="wrap" id="work">
+      <div class="section-head">
+        <div><span class="eyebrow">Selected projects</span><h2>Frames that<br>make you feel.</h2></div>
+        <p>A selection of stories, brands and moments brought to life through the lens.</p>
+      </div>
+      <div class="grid" id="latest"></div>
+      <div style="margin-top:30px"><a class="btn ghost" href="videos.html">View the full portfolio</a></div>
+    </section>
+
+    <section class="wrap">
+      <div class="statement glass">
+        <h2>More than a video.<br>A point of view.</h2>
+        <p>Every project starts with a feeling, a purpose or an idea worth sharing. We bring the right people, visuals and craft together to shape it into something memorable — from the first conversation to the final frame.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="services">
+      <div class="section-head">
+        <div><span class="eyebrow">What we create</span><h2>Made for<br>the moment.</h2></div>
+        <p>From intimate stories to high-energy productions, we create visual content with a clear purpose and a cinematic finish.</p>
+      </div>
+      <div class="services">
+        <article class="svc glass"><span class="num">01 / PRODUCTION</span><div><strong>Video productions</strong><small>Concept-led films shaped around your story, audience and ambition.</small></div></article>
+        <article class="svc glass"><span class="num">02 / BRAND</span><div><strong>Advertisements</strong><small>Brand films and commercials designed to make an impression.</small></div></article>
+        <article class="svc glass"><span class="num">03 / MUSIC</span><div><strong>Music videos</strong><small>Visual worlds that bring sound, performance and emotion together.</small></div></article>
+        <article class="svc glass"><span class="num">04 / HOSPITALITY</span><div><strong>Villa & hotel films</strong><small>Atmospheric films that capture the feeling of a place.</small></div></article>
+        <article class="svc glass"><span class="num">05 / CONVERSATION</span><div><strong>Podcasts</strong><small>Clean, engaging video content for voices and ideas worth hearing.</small></div></article>
+        <article class="svc glass"><span class="num">06 / STORY</span><div><strong>Short films</strong><small>Story-first filmmaking with a focus on mood, detail and character.</small></div></article>
+        <article class="svc glass"><span class="num">07 / AERIAL</span><div><strong>Drone shoots</strong><small>A fresh perspective with cinematic aerial imagery.</small></div></article>
+        <article class="svc glass"><span class="num">08 / LIVE</span><div><strong>Events & concerts</strong><small>The atmosphere, energy and moments you want to relive.</small></div></article>
+        <article class="svc glass"><span class="num">09 / CONTENT</span><div><strong>Social content</strong><small>Purposeful short-form visuals made for digital platforms.</small></div></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="process">
+      <div class="section-head">
+        <div><span class="eyebrow">How we work</span><h2>From first thought<br>to final frame.</h2></div>
+        <p>A clear, collaborative process keeps every project focused, considered and moving forward.</p>
+      </div>
+      <div class="process">
+        <article class="step"><b>01 — DISCOVER</b><h3>Start with the idea.</h3><p>We learn about your goals, audience, references and the feeling you want to create.</p></article>
+        <article class="step"><b>02 — CREATE</b><h3>Bring it to life.</h3><p>We plan, film and shape the visuals with care, keeping the story at the centre.</p></article>
+        <article class="step"><b>03 — DELIVER</b><h3>Make every frame count.</h3><p>We refine the edit and deliver a polished film ready to share with the world.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="contact">
+      <div class="contact glass">
+        <span class="eyebrow">Have a story in mind?</span>
+        <h2>Let's make<br>something matter.</h2>
+        <a class="btn" href="tel:+94761543003">Talk about your project</a>
+        <span class="num">+94 76 154 3003</span>
+      </div>
+    </section>
+  </main>
+  <footer>© <script>document.write(new Date().getFullYear())</script> CHNZMAN PRODUCTIONS <span aria-hidden="true">·</span> CINEMATIC STORIES, MADE WITH INTENT</footer>
+  <script src="app.js"></script>
+  <script>loadVideos().then(v=>mount(document.getElementById('latest'),v.slice(0,6))).catch(()=>{document.getElementById('latest').innerHTML='<p class="empty">Our latest work is being prepared. Please check back soon.</p>'});</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07090c">
+  <meta name="description" content="Explore the Chnzman Productions portfolio — films, commercials, music videos, events and more.">
+  <title>Selected Work | Chnzman Productions</title>
+  <link rel="preload" href="fonts/ArchitypeBill.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="liquid" aria-hidden="true"><i class="blob"></i><i class="blob"></i><i class="blob"></i></div>
+  <div class="lens" aria-hidden="true"></div>
+  <nav class="glass" aria-label="Main navigation">
+    <a class="brand" href="index.html">chnzman</a>
+    <a href="videos.html" aria-current="page">Work</a>
+    <a href="index.html#services">Services</a>
+    <a href="index.html#process">Process</a>
+    <a href="index.html#contact" class="call">Let's talk ↗</a>
+  </nav>
+  <main class="wrap">
+    <header class="page-intro">
+      <span class="eyebrow">The portfolio</span>
+      <h1 class="page-title">A collection of<br>moving stories.</h1>
+      <p>Explore selected projects across film, brand, music and live experiences. Every frame has a reason to be there.</p>
+    </header>
+    <div class="filters" id="filters" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+    <div class="gallery-foot"><span>CHNZMAN PRODUCTIONS</span><span>Every project starts with a story.</span></div>
+  </main>
+  <footer>© <script>document.write(new Date().getFullYear())</script> CHNZMAN PRODUCTIONS · <a href="tel:+94761543003">+94 76 154 3003</a></footer>
+  <script src="app.js"></script>
+  <script>
+    loadVideos().then(all=>{
+      const cats=[...new Set(all.map(v=>v.category).filter(Boolean))],f=document.getElementById('filters'),g=document.getElementById('grid');
+      const show=c=>{
+        mount(g,c?all.filter(v=>v.category===c):all);
+        f.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===(c||'')));
+      };
+      f.innerHTML=['',...cats].map(c=>'<button class="chip glass" type="button" data-c="'+esc(c)+'" aria-pressed="'+(!c)+'">'+(esc(c)||'All projects')+'</button>').join('');
+      f.querySelectorAll('.chip').forEach(b=>b.onclick=()=>show(b.dataset.c));
+      show('');
+      if(!all.length)g.innerHTML='<p class="empty">No projects have been published yet. Check back soon.</p>';
+    }).catch(()=>{document.getElementById('grid').innerHTML='<p class="empty">The portfolio could not load just now. Please refresh in a moment.</p>'});
+  </script>
+</body>
+</html>
