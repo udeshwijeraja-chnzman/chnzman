@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin | Chnzman Productions</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../style.css">
+<style>.panel{border-radius:26px;padding:24px;margin-bottom:20px}label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input{width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.two{grid-template-columns:1fr}}
+.item{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;padding:12px;border-radius:18px;margin-top:10px}
+.item img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#111}.item small{color:var(--mute)}
+.item button,.panel button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:#fff;font:inherit;cursor:pointer}
+.panel button.go{background:#fff;color:#000;font-weight:600;padding:12px 22px}
+#prev iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:12px}#msg{margin-top:12px;color:var(--mute)}</style></head><body>
+<div class="liquid" aria-hidden="true"><i class="blob"></i><i class="blob"></i><i class="blob"></i></div><div class="lens" aria-hidden="true"></div><nav class="glass"><a class="brand" href="../index.html">chnzman</a><a aria-current="page" href="#">Admin</a></nav>
+<main class="wrap" style="padding:120px 0 60px"><h1 class="display" style="font-size:3.4rem;margin-bottom:24px">Admin</h1>
+<details class="panel glass" id="cfgbox"><summary>GitHub connection</summary>
+<div class="two"><div><label>GitHub username</label><input id="owner"></div><div><label>Repository name</label><input id="repo"></div>
+<div><label>Branch</label><input id="branch" value="main"></div><div><label>Access token (fine-grained, Contents: read and write)</label><input id="token" type="password"></div></div>
+<p style="margin-top:14px"><button class="go" id="connect">Connect and load</button></p></details>
+<div class="panel glass"><h3>Add a video</h3><div class="two"><div><label>Title</label><input id="title"></div><div><label>Category (optional)</label><input id="cat"></div></div>
+<label>Google Drive share link</label><input id="link" placeholder="https://drive.google.com/file/d/…/view"><div id="prev"></div>
+<p style="margin-top:14px"><button class="go" id="add">Add video</button></p></div>
+<div class="panel glass"><h3>Videos</h3><div id="list"></div><p style="margin-top:16px"><button class="go" id="save">Publish changes</button> <button id="dl">Download videos.json</button></p><div id="msg"></div></div></main>
+<script src="../app.js"></script><script>
+const $=s=>document.querySelector(s);let list=[],sha=null;
+const cfg=JSON.parse(localStorage.getItem('cp_cfg')||'{}');['owner','repo','branch','token'].forEach(k=>cfg[k]&&($('#'+k).value=cfg[k]));
+const say=t=>$('#msg').textContent=t,api=()=>({u:`https://api.github.com/repos/${$('#owner').value}/${$('#repo').value}/contents/videos.json`,h:{Authorization:'Bearer '+$('#token').value,Accept:'application/vnd.github+json'}});
+function draw(){$('#list').innerHTML=list.length?list.map((v,i)=>`<div class="item glass"><img src="${DRIVE.thumb(v.driveId)}" alt=""><div><strong>${esc(v.title)}</strong><br><small>${esc(v.category||'')}</small></div><div><button data-a="up" data-i="${i}">↑</button> <button data-a="dn" data-i="${i}">↓</button> <button data-a="rm" data-i="${i}">Remove</button></div></div>`).join(''):'<p style="color:var(--mute)">No videos yet.</p>'}
+$('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
+ if(a==='rm')list.splice(i,1);else{const j=a==='up'?i-1:i+1;if(j<0||j>=list.length)return;[list[i],list[j]]=[list[j],list[i]]}draw();say('Unsaved changes. Press Publish changes.')};
+$('#link').oninput=()=>{const id=DRIVE.id($('#link').value);$('#prev').innerHTML=id?'<iframe src="'+DRIVE.preview(id)+'" allowfullscreen></iframe>':''};
+$('#add').onclick=()=>{const id=DRIVE.id($('#link').value),t=$('#title').value.trim();if(!id||!t)return say('Enter a title and a valid Google Drive link.');
+ list.unshift({title:t,driveId:id,category:$('#cat').value.trim()});['title','cat','link'].forEach(k=>$('#'+k).value='');$('#prev').innerHTML='';draw();say('Added. Press Publish changes to put it live.')};
+$('#connect').onclick=async()=>{localStorage.setItem('cp_cfg',JSON.stringify(Object.fromEntries(['owner','repo','branch','token'].map(k=>[k,$('#'+k).value]))));
+ const {u,h}=api();const r=await fetch(u+'?ref='+$('#branch').value,{headers:h});
+ if(r.status===404){sha=null;list=[];draw();return say('No videos.json yet. It will be created on publish.')}
+ if(!r.ok)return say('Could not connect ('+r.status+'). Check username, repository and token.');
+ const j=await r.json();sha=j.sha;list=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\s/g,'')))));draw();say('Loaded '+list.length+' videos.')};
+$('#save').onclick=async()=>{const {u,h}=api();const body={message:'Update videos',branch:$('#branch').value,content:btoa(unescape(encodeURIComponent(JSON.stringify(list,null,2))))};if(sha)body.sha=sha;
+ const r=await fetch(u,{method:'PUT',headers:h,body:JSON.stringify(body)});if(!r.ok)return say('Publish failed ('+r.status+'). Check token permissions.');
+ sha=(await r.json()).content.sha;say('Published. The site updates in about a minute.')};
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(list,null,2)],{type:'application/json'}));a.download='videos.json';a.click()};
+if(cfg.token&&cfg.owner&&cfg.repo)$('#connect').click();else{$('#cfgbox').open=true;loadVideos('../').then(v=>{list=v;draw()})}
+</script></body></html>
