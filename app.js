@@ -53,3 +53,10 @@ function closeModal(){if(!modal)return;modal.classList.remove('open');setTimeout
 (function(){const el=document.querySelector('.reveal');if(!el)return;el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');const s=[...el.children];
 function f(){const r=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3)));s.forEach((n,i)=>n.style.opacity=.18+.82*Math.min(1,Math.max(0,p*s.length*1.15-i)))}
 addEventListener('scroll',f,{passive:true});f()})();
+/* hero text 3D parallax */
+(function(){const h=document.querySelector('.hero');if(!h||matchMedia('(hover:none)').matches)return;
+addEventListener('pointermove',e=>{h.style.setProperty('--ry',((e.clientX/innerWidth-.5)*9).toFixed(2)+'deg');h.style.setProperty('--rx',((.5-e.clientY/innerHeight)*7).toFixed(2)+'deg')})})();
+/* magnetic buttons */
+(function(){if(matchMedia('(hover:none)').matches)return;const els=[...document.querySelectorAll('.btn,.social a,nav .call')];els.forEach(e=>e.classList.add('mag'));
+addEventListener('pointermove',ev=>{els.forEach(el=>{const b=el.getBoundingClientRect(),dx=ev.clientX-(b.left+b.width/2),dy=ev.clientY-(b.top+b.height/2);
+if(Math.hypot(dx,dy)<b.width/2+50)el.style.transform=`translate(${dx*.28}px,${dy*.28}px) scale(1.08)`;else if(el.style.transform)el.style.transform=''})})})();

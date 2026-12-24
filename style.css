@@ -115,3 +115,10 @@ body:after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;o
 .social a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease),background .4s,color .4s}
 .social a:hover{transform:translateY(-6px) scale(1.1);background:#fff;color:#000}
 .social svg{width:26px;height:26px}
+/* smaller social row */
+.social{flex-wrap:nowrap;gap:10px;margin-top:22px}
+.social a{width:42px;height:42px}
+.social svg{width:19px;height:19px}
+/* hero depth + magnetic */
+.hero h1{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
+.mag{transition:transform .25s ease-out,background .4s,color .4s!important}
