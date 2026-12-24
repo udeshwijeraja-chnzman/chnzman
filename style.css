@@ -110,3 +110,8 @@ body:after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;o
 .contact .row{justify-content:center}
 .bigmark{font-family:var(--font);font-size:clamp(4rem,20vw,19rem);line-height:.8;text-align:center;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.28);margin-top:60px;user-select:none;overflow:hidden}
 @media(max-width:640px){nav .hide-s{display:none}.hero-ui p{display:none}}
+.where{color:var(--mute);margin-top:30px}
+.social{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.social a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease),background .4s,color .4s}
+.social a:hover{transform:translateY(-6px) scale(1.1);background:#fff;color:#000}
+.social svg{width:26px;height:26px}
