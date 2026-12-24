@@ -14,7 +14,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 async function loadVideos(base=''){try{const r=await fetch(base+'videos.json?t='+Date.now());return r.ok?(await r.json()).map(MEDIA.norm):[]}catch(e){return[]}}
 function card(v,i){
   const t=MEDIA.thumb(v);
-  return `<button class="card glass" data-i="${i}" aria-label="Play ${esc(v.title)}">
+  return `<button class="card glass tilt" data-i="${i}" aria-label="Play ${esc(v.title)}">
   <div class="thumb">${t?`<img src="${t}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="tag glass">${MEDIA.label(v)}</span><span class="play glass"></span></div>
   <div class="meta"><h3>${esc(v.title)}</h3>${v.category?`<small>${esc(v.category)}</small>`:''}</div></button>`;
 }
@@ -46,3 +46,10 @@ function closeModal(){if(!modal)return;modal.classList.remove('open');setTimeout
   addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;l.classList.toggle('big',!!e.target.closest('a,button,.card'))});
   (function loop(){cx+=(x-cx)*.14;cy+=(y-cy)*.14;l.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
 })();
+
+/* 3D tilt */
+(function(){let cur;addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.tilt');if(cur&&cur!==t)cur.style.transform='';cur=t;if(!t||e.pointerType==='touch')return;const b=t.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;t.style.transform=`perspective(900px) rotateX(${(.5-y)*12}deg) rotateY(${(x-.5)*14}deg) scale(1.03)`;t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%')})})();
+/* scroll word reveal */
+(function(){const el=document.querySelector('.reveal');if(!el)return;el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span>${w}</span>`).join(' ');const s=[...el.children];
+function f(){const r=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3)));s.forEach((n,i)=>n.style.opacity=.18+.82*Math.min(1,Math.max(0,p*s.length*1.15-i)))}
+addEventListener('scroll',f,{passive:true});f()})();
