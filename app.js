@@ -41,7 +41,7 @@ function openModal(v){
 function closeModal(){if(!modal)return;modal.classList.remove('open');setTimeout(()=>modal.querySelector('iframe').src='about:blank',450)}
 /* liquid lens cursor */
 (function(){
-  const l=document.querySelector('.lens');if(!l||matchMedia('(hover:none)').matches)return;
+  const l=document.querySelector('.lens');if(l&&/\/admin/.test(location.pathname)){l.remove();return}if(!l||matchMedia('(hover:none)').matches)return;
   let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
   addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;l.classList.toggle('big',!!e.target.closest('a,button,.card'))});
   (function loop(){cx+=(x-cx)*.14;cy+=(y-cy)*.14;l.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();

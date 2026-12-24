@@ -122,3 +122,6 @@ body:after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;o
 /* hero depth + magnetic */
 .hero h1{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
 .mag{transition:transform .25s ease-out,background .4s,color .4s!important}
+
+/* never show cursor blob or grain on the admin page */
+body:has(#cfgbox) .lens,body:has(#cfgbox)::after{display:none!important}
