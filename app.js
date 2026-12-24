@@ -1,5 +1,5 @@
 const MEDIA={
-  parse(u){u=String(u||'').trim();let m;
+  parse(u){u=String(u||'').trim();let m;if(/instagram\.com\/share\//i.test(u))return null;
     if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/))return{type:'youtube',id:m[1]};
     if(m=u.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/))return{type:'instagram',id:(m[1]==='p'?'p':'reel')+'/'+m[2]};
     if(m=u.match(/\/d\/([\w-]+)|drive\.google\.com\/.*[?&]id=([\w-]+)/))return{type:'drive',id:m[1]||m[2]};
