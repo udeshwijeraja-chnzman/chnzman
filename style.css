@@ -136,3 +136,7 @@ body:has(#cfgbox) a,body:has(#cfgbox) button,body:has(#cfgbox) summary,body:has(
 body:has(#cfgbox) main *{transform:none!important;animation:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 body:has(#cfgbox) nav{transform:translateX(-50%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#111!important;overflow:hidden}
 body:has(#cfgbox) nav *{transform:none!important;font-size:16px!important}
+
+/* Logo image: hidden on the admin page; kept small wherever it sits in the menu */
+body:has(#cfgbox) img[src*="chnzman-logo"],body:has(#cfgbox) a:has(>img[src*="chnzman-logo"]){display:none!important}
+nav img{height:28px!important;width:auto!important;max-width:120px;display:block}
