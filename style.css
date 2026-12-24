@@ -125,3 +125,14 @@ body:after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;o
 
 /* never show cursor blob or grain on the admin page */
 body:has(#cfgbox) .lens,body:has(#cfgbox)::after{display:none!important}
+
+/* ===== Admin page: no overlays, no effects (works with any admin/index.html that has the #cfgbox form) ===== */
+html:has(#cfgbox)::before,html:has(#cfgbox)::after,body:has(#cfgbox)::before,body:has(#cfgbox)::after{content:none!important;display:none!important}
+body:has(#cfgbox)>*:not(nav):not(main):not(script):not(style){display:none!important}
+body:has(#cfgbox) main ~ *:not(script):not(style){display:none!important}
+body:has(#cfgbox){background:radial-gradient(ellipse at 20% 0%,#262626,#000 65%) fixed!important;cursor:auto!important}
+body:has(#cfgbox) *{mix-blend-mode:normal!important;cursor:auto}
+body:has(#cfgbox) a,body:has(#cfgbox) button,body:has(#cfgbox) summary,body:has(#cfgbox) select{cursor:pointer}
+body:has(#cfgbox) main *{transform:none!important;animation:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body:has(#cfgbox) nav{transform:translateX(-50%)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#111!important;overflow:hidden}
+body:has(#cfgbox) nav *{transform:none!important;font-size:16px!important}
